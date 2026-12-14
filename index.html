@@ -328,14 +328,14 @@
             </div>
           </div>
           <div class="field"><label class="field-label" for="wishes">Ваши пожелания</label><textarea id="wishes" name="wishes" placeholder="Напишите, если хотите что-то добавить"></textarea></div>
-          <button class="btn-submit" type="submit">Отправить ответ в ВКонтакте</button>
-          <div class="form-note">Нажмите кнопку — текст ответа скопируется, откроется диалог ВКонтакте и останется вставить его и отправить.</div>
+          <button class="btn-submit" type="submit">Отправить ответ по почте</button>
+          <div class="form-note">Нажмите кнопку — откроется ваша почта с готовым письмом, останется нажать «Отправить».</div>
           <div class="form-success" id="form-success">
             <div class="success-title">Спасибо! Ваш ответ готов ❤</div>
             <div class="success-text" id="success-text"></div>
             <button type="button" class="btn-copy" id="btn-copy">📋 Скопировать текст</button>
-            <a class="btn-vk" id="btn-vk" href="https://vk.me/d.chernyshyov1" target="_blank" rel="noopener">Открыть диалог ВКонтакте</a>
-            <div class="form-note" style="margin-top:10px">В диалоге нажмите и удерживайте поле ввода → «Вставить» → «Отправить».</div>
+            <a class="btn-vk" id="btn-vk" href="mailto:chernyshyov.danil@yandex.ru" target="_blank" rel="noopener">✉ Открыть почту с ответом</a>
+            <div class="form-note" style="margin-top:10px">Если почта не открылась — скопируйте текст кнопкой выше и отправьте на chernyshyov.danil@yandex.ru</div>
           </div>
         </form>
       </section>
@@ -416,8 +416,8 @@
     tick();
     setInterval(tick, 1000);
 
-    // Форма в ВКонтакте (https://vk.ru/d.chernyshyov1 → vk.me/d.chernyshyov1)
-    var VK_ID = 'd.chernyshyov1';
+    // Форма ответа — отправка письмом на почту организатора
+    var MAIL_TO = 'chernyshyov.danil@yandex.ru';
     var form = document.getElementById('rsvp-form');
     function buildMessage() {
       var name = document.getElementById('name').value.trim();
@@ -444,7 +444,9 @@
       copyBtn.classList.remove('btn-copied');
       copyBtn.textContent = '📋 Скопировать текст';
       var vkBtn = document.getElementById('btn-vk');
-      vkBtn.href = 'https://vk.me/' + VK_ID;
+      var subject = 'Ответ на приглашение на свадьбу — ' + name;
+      var mailto = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      vkBtn.href = mailto;
       form.style.display = 'none';
       document.getElementById('form-success').classList.add('show');
 
