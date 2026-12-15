@@ -5,164 +5,165 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Данил &amp; Елизавета — приглашение на свадьбу</title>
 <meta name="description" content="Свадьба Данила и Елизаветы 15 августа 2027 года, ресторан «Леон'с», Брянск.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #FBF7EF;
-    --olive: #7C8A5C;
-    --olive-deep: #4E5B38;
-    --terracotta: #D8603C;
-    --rose: #E8A0A0;
-    --brown: #5B4A3A;
-    --ink: #2F2A24;
-    --gold: #C9A24B;
-    --serif: Georgia, 'Times New Roman', serif;
-    --script: 'Segoe Script', 'Brush Script MT', cursive;
-    --hand: 'Comic Sans MS', 'Segoe Print', cursive;
+    --cream: #FAF6EE;
+    --ivory: #FFFDF8;
+    --champagne: #F3EBDD;
+    --olive: #7A8661;
+    --olive-deep: #3F4A33;
+    --bronze: #9C7A4A;
+    --gold: #B99652;
+    --gold-light: #D8BC8A;
+    --brown: #5A4A3A;
+    --ink: #2E2A24;
+    --line: rgba(157,122,74,.35);
+    --serif: 'Cormorant', Georgia, 'Times New Roman', serif;
+    --display: 'Marcellus', 'Playfair Display', Georgia, serif;
+    --script: 'Great Vibes', 'Segoe Script', cursive;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { font-family: var(--serif); color: var(--ink); line-height: 1.7; background: var(--cream); }
-  .page { max-width: 430px; margin: 0 auto; position: relative; background: var(--cream); box-shadow: 0 0 60px rgba(0,0,0,.2); min-height: 100vh; }
+  body { font-family: var(--serif); color: var(--ink); line-height: 1.75; background: var(--cream); }
+  .page { max-width: 430px; margin: 0 auto; position: relative; background: var(--cream); box-shadow: 0 0 60px rgba(0,0,0,.22); min-height: 100vh; }
   img { display: block; max-width: 100%; }
 
+  /* Тонкая золотая рамка-виньетка на всём контенте */
+  .vignette { position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; border: 1px solid var(--line); border-radius: 4px; pointer-events: none; z-index: 4; }
+  .vignette::before, .vignette::after { content: '❦'; position: absolute; color: var(--gold); font-size: 22px; opacity: .75; }
+  .vignette::before { top: -13px; left: 50%; transform: translateX(-50%); background: var(--cream); padding: 0 8px; }
+  .vignette::after { bottom: -13px; left: 50%; transform: translateX(-50%); background: var(--cream); padding: 0 8px; }
+
   /* ============ Вступительный экран: конверт ============ */
-  .envelope-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; background: radial-gradient(circle at 50% 30%, #FFF8EC 0%, #F1E7D3 60%, #E4D5BA 100%); position: relative; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .env-label { font-family: var(--hand); font-size: 18px; color: var(--brown); letter-spacing: 1px; margin-bottom: 26px; }
-  .env-label span { display: block; font-family: var(--script); font-size: 40px; color: var(--terracotta); margin-top: 6px; }
-  .envelope { position: relative; width: 300px; height: 215px; margin: 0 auto; cursor: pointer; transition: transform .35s ease; }
+  .envelope-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; background: radial-gradient(circle at 50% 22%, #FFFDF8 0%, #F3EBDB 55%, #E7DCC6 100%); position: relative; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .env-label { font-family: var(--display); font-size: 15px; color: var(--brown); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 26px; }
+  .env-label span { display: block; font-family: var(--script); font-size: 44px; color: var(--bronze); text-transform: none; letter-spacing: 0; margin-top: 8px; }
+  .envelope { position: relative; width: 300px; height: 212px; margin: 0 auto; cursor: pointer; transition: transform .35s ease; filter: drop-shadow(0 18px 30px rgba(91,74,58,.28)); }
   .envelope:hover { transform: scale(1.03); }
-  .env-back { position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(160deg, #DCA66B 0%, #C98F5B 100%); box-shadow: 0 18px 40px rgba(91,74,58,.35); z-index: 1; }
-  .env-front { position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(180deg, #E8BC82 0%, #D9A468 100%); z-index: 3; clip-path: polygon(0 15%, 50% 55%, 100% 15%, 100% 100%, 0 100%); }
-  .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 45%; background: linear-gradient(180deg, #F4D5A4 0%, #E3B77C 100%); z-index: 2; clip-path: polygon(0 0, 50% 100%, 100% 0); transform-origin: top; transition: transform .8s ease; }
+  .env-back { position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(150deg, #C9A66B 0%, #B18A52 100%); z-index: 1; }
+  .env-back::after { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; }
+  .env-front { position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(180deg, #DEC08B 0%, #CDA66C 100%); z-index: 3; clip-path: polygon(0 16%, 50% 56%, 100% 16%, 100% 100%, 0 100%); }
+  .env-front::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8%; height: 1px; background: rgba(255,255,255,.5); opacity: .5; }
+  .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 46%; background: linear-gradient(180deg, #EAD2A4 0%, #DCBC85 100%); z-index: 2; clip-path: polygon(0 0, 50% 100%, 100% 0); transform-origin: top; transition: transform .8s ease; }
+  .env-flap::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(158,118,66,.08) 0 8px, transparent 8px 16px); }
   .env-open .env-flap { transform: rotateX(180deg); z-index: 1; }
-  .env-seal { position: absolute; top: 62%; left: 50%; transform: translate(-50%,-50%); width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E8624A 0%, #C8402E 70%); box-shadow: 0 6px 14px rgba(0,0,0,.3), inset -2px -3px 6px rgba(0,0,0,.25), inset 2px 3px 8px rgba(255,255,255,.35); z-index: 5; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--script); font-size: 26px; }
-  .env-address { position: absolute; top: 30%; left: 16%; font-family: var(--hand); font-size: 13px; color: rgba(91,74,58,.55); z-index: 4; transform: rotate(-4deg); }
-  .stamp { position: absolute; top: 18%; right: 12%; width: 44px; height: 48px; background: linear-gradient(135deg, #D8603C 0%, #B84426 100%); border-radius: 4px; z-index: 4; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 17px; }
-  .env-note { margin-top: 34px; font-family: var(--hand); font-size: 16px; color: var(--brown); animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
-  .env-caption { margin-top: 10px; font-size: 13px; color: #A08B6E; font-style: italic; }
+  .env-seal { position: absolute; top: 61%; left: 50%; transform: translate(-50%,-50%); width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #A6312A 0%, #7E241F 70%); box-shadow: 0 8px 18px rgba(0,0,0,.35), inset -2px -3px 8px rgba(0,0,0,.3), inset 2px 3px 10px rgba(255,255,255,.28); z-index: 5; display: flex; align-items: center; justify-content: center; }
+  .env-seal::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.55); }
+  .env-seal .seal-letter { font-family: var(--script); color: #F2D9AE; font-size: 30px; line-height: 1; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .env-address { position: absolute; top: 29%; left: 14%; font-family: var(--display); font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: rgba(74,58,42,.65); z-index: 4; transform: rotate(-4deg); line-height: 1.6; }
+  .env-address .addr-name { font-family: var(--script); font-size: 22px; text-transform: none; letter-spacing: 0; color: rgba(74,58,42,.8); }
+  .stamp { position: absolute; top: 16%; right: 10%; width: 46px; height: 52px; background: linear-gradient(135deg, #B99652 0%, #8F6F3C 100%); border-radius: 2px; z-index: 4; display: flex; align-items: center; justify-content: center; color: #F7EDD9; font-size: 15px; border: 1px solid rgba(255,255,255,.4); box-shadow: inset 0 0 0 3px rgba(255,255,255,.18); }
+  .env-note { margin-top: 36px; font-family: var(--display); font-size: 14px; letter-spacing: 1.5px; color: var(--brown); text-transform: uppercase; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+  .env-caption { margin-top: 10px; font-family: var(--script); font-size: 24px; color: var(--bronze); }
 
   /* ============ Главная страница ============ */
   .home { display: none; }
   .home.show { display: block; }
 
-  /* Фон «i love you» */
-  .love-bg { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 430px; height: 100vh; pointer-events: none; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; overflow: hidden; opacity: .32; }
-  .love-bg span { font-family: var(--script); font-size: 56px; font-weight: 700; color: var(--olive); line-height: 1.1; margin: 24px 4px; letter-spacing: 1px; white-space: nowrap; animation: loveFloat 8s ease-in-out infinite; }
-  .love-bg span:nth-child(2n) { color: var(--terracotta); animation-delay: -3s; transform: rotate(-4deg); }
-  .love-bg span:nth-child(3n) { color: var(--rose); animation-delay: -5s; transform: rotate(3deg); }
+  /* Фон «i love you» — приглушённый, элегантный */
+  .love-bg { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 430px; height: 100vh; pointer-events: none; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; overflow: hidden; opacity: .16; }
+  .love-bg span { font-family: var(--script); font-size: 52px; font-weight: 400; color: var(--bronze); line-height: 1.1; margin: 26px 6px; letter-spacing: 1px; white-space: nowrap; animation: loveFloat 9s ease-in-out infinite; }
+  .love-bg span:nth-child(2n) { color: var(--olive); animation-delay: -3s; transform: rotate(-4deg); }
+  .love-bg span:nth-child(3n) { color: var(--bronze); animation-delay: -5s; transform: rotate(3deg); }
   .love-bg span:nth-child(4n) { color: var(--gold); animation-delay: -2s; }
-  @keyframes loveFloat { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-14px) rotate(var(--r,0deg)); } }
+  @keyframes loveFloat { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-12px) rotate(var(--r,0deg)); } }
 
   .content { position: relative; z-index: 2; }
 
-  /* Ниточка сбоку + скрепки */
-  .thread { position: fixed; top: 0; bottom: 0; left: 6px; width: 4px; z-index: 5; background: repeating-linear-gradient(180deg, rgba(91,74,58,.55) 0 6px, rgba(255,255,255,.85) 6px 12px); opacity: .6; }
-  .clip { position: fixed; left: 0; width: 16px; height: 40px; z-index: 6; opacity: .9; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); transition: top .2s ease; }
-  .clip .bar { position: absolute; inset: 2px; border: 3px solid #6E7B8A; border-radius: 6px 6px 9px 9px; border-top-width: 2px; }
-  .clip .bar::after { content: ''; position: absolute; top: -2px; left: 2px; right: 2px; height: 10px; border: 3px solid #6E7B8A; border-radius: 50% 50% 0 0; border-bottom: 0; }
-  .clip.gold .bar, .clip.gold .bar::after { border-color: #C9A24B; }
-
-  /* Обложка — полупрозрачная, чтобы фон love you просвечивал */
-  .cover { position: relative; min-height: 92vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding: 30px 26px 50px; overflow: hidden; background: rgba(250,242,230,.7); }
-  .cover::before { content: '❦'; position: absolute; top: 26px; right: 30px; font-size: 40px; color: var(--gold); opacity: .8; }
-  .cover-script { font-family: var(--script); font-size: 30px; color: var(--terracotta); margin-bottom: 18px; }
-  .cover h1 { font-family: var(--script); font-size: 62px; color: var(--olive-deep); font-weight: 400; line-height: 1.05; text-shadow: 0 2px 0 rgba(255,255,255,.6); }
-  .cover .amp { font-family: var(--serif); font-size: 44px; color: var(--terracotta); margin: 4px 0; }
-  .cover .date { margin-top: 22px; font-size: 16px; letter-spacing: 4px; text-transform: uppercase; color: var(--brown); }
-  .cover .place { margin-top: 8px; font-size: 15px; font-style: italic; color: var(--brown); }
-  .scroll-hint { margin-top: 24px; font-family: var(--hand); font-size: 14px; color: var(--olive-deep); letter-spacing: 1px; }
-  .scroll-hint .dash { display: inline-block; margin-left: 6px; animation: bob 1.6s ease-in-out infinite; font-size: 20px; }
+  /* Обложка — премиальная, с золотыми линиями */
+  .cover { position: relative; min-height: 92vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding: 30px 26px 56px; overflow: hidden; background: rgba(250,246,238,.72); }
+  .cover::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+  .cover::after { content: '❦'; position: absolute; top: 30px; right: 32px; font-size: 30px; color: var(--gold); opacity: .7; }
+  .cover-script { font-family: var(--script); font-size: 36px; color: var(--bronze); margin-bottom: 14px; }
+  .cover h1 { font-family: var(--script); font-size: 68px; color: var(--olive-deep); font-weight: 400; line-height: 1.02; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+  .cover .amp { font-family: var(--script); font-size: 40px; color: var(--bronze); margin: 2px 0; }
+  .cover .date { margin-top: 26px; font-family: var(--display); font-size: 14px; letter-spacing: 5px; text-transform: uppercase; color: var(--brown); position: relative; padding: 0 20px; }
+  .cover .date::before, .cover .date::after { content: ''; position: absolute; top: 50%; width: 34px; height: 1px; background: var(--gold-light); }
+  .cover .date::before { left: -34px; } .cover .date::after { right: -34px; }
+  .cover .place { margin-top: 10px; font-size: 17px; font-style: italic; color: var(--brown); }
+  .scroll-hint { margin-top: 28px; font-family: var(--display); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--olive-deep); }
+  .scroll-hint .dash { display: inline-block; margin-left: 6px; animation: bob 1.8s ease-in-out infinite; font-size: 20px; color: var(--gold); }
   @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
-  /* Секции — полупрозрачные, фон love you виден сквозь них */
-  .section { padding: 64px 28px; text-align: center; position: relative; background: rgba(250,242,230,.82); }
-  .section:nth-of-type(even) { background: rgba(255,246,233,.84); }
-  .kicker { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; font-weight: bold; }
-  .script-title { font-family: var(--script); font-size: 42px; color: var(--olive-deep); font-weight: 400; line-height: 1.25; }
-  .lead { margin-top: 20px; color: var(--brown); font-size: 16.5px; }
+  /* Секции — на светлом фоне с золотыми разделителями */
+  .section { padding: 66px 30px; text-align: center; position: relative; background: rgba(252,249,241,.9); border-top: 1px solid var(--line); }
+  .kicker { font-family: var(--display); font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--bronze); margin-bottom: 14px; position: relative; display: inline-block; padding: 0 26px; }
+  .kicker::before, .kicker::after { content: ''; position: absolute; top: 50%; width: 18px; height: 1px; background: var(--gold-light); }
+  .kicker::before { left: 0; } .kicker::after { right: 0; }
+  .script-title { font-family: var(--script); font-size: 46px; color: var(--olive-deep); font-weight: 400; line-height: 1.2; }
+  .lead { margin-top: 18px; color: var(--brown); font-size: 17px; }
 
-  /* Полароиды */
-  .polaroids { position: relative; margin-top: 40px; padding: 10px 0 30px; }
-  .polaroid { position: relative; display: inline-block; background: #fff; padding: 12px 12px 54px; box-shadow: 0 14px 30px rgba(0,0,0,.22); margin: 0 16px 30px; transform: rotate(-5deg); transition: transform .3s ease; }
-  .polaroid:nth-child(2) { transform: rotate(4deg); }
+  /* Фото в тонких рамках с золотой подложкой */
+  .polaroids { position: relative; margin-top: 42px; padding: 12px 0 34px; }
+  .polaroid { position: relative; display: inline-block; background: #fff; padding: 10px 10px 48px; box-shadow: 0 16px 36px rgba(0,0,0,.18); margin: 0 14px 30px; transform: rotate(-4deg); transition: transform .3s ease, box-shadow .3s ease; border: 1px solid #EFE3CC; }
+  .polaroid::before { content: ''; position: absolute; inset: 4px; border: 1px solid var(--gold-light); opacity: .6; pointer-events: none; }
+  .polaroid:nth-child(2) { transform: rotate(3deg); }
   .polaroid:nth-child(3) { transform: rotate(-2deg); }
-  .polaroid:hover { transform: rotate(0) scale(1.03); z-index: 3; }
-  .polaroid img { width: 230px; height: 230px; object-fit: cover; filter: saturate(.94) contrast(1.02); }
-  .polaroid::after { content: attr(data-caption); position: absolute; bottom: 14px; left: 0; right: 0; font-family: var(--hand); font-size: 15px; color: var(--brown); text-align: center; }
+  .polaroid:hover { transform: rotate(0) scale(1.03); z-index: 3; box-shadow: 0 20px 44px rgba(0,0,0,.24); }
+  .polaroid img { width: 226px; height: 226px; object-fit: cover; filter: saturate(.95) contrast(1.02) sepia(.06); }
+  .polaroid::after { content: attr(data-caption); position: absolute; bottom: 12px; left: 0; right: 0; font-family: var(--script); font-size: 20px; color: var(--brown); text-align: center; }
 
-  /* Даты и таймер */
-  .date-big { font-family: var(--script); font-size: 60px; color: var(--olive-deep); line-height: 1.1; }
-  .date-small { margin-top: 12px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--terracotta); font-weight: bold; }
-  .countdown { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
-  .countdown .cell { background: #fff; border: 2px solid var(--cream); width: 70px; padding: 12px 0; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.1); }
-  .countdown .num { display: block; font-size: 27px; color: var(--olive-deep); font-weight: bold; }
-  .countdown .lbl { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-top: 3px; font-weight: bold; }
+  /* Дата и таймер */
+  .date-big { font-family: var(--display); font-size: 54px; letter-spacing: 2px; color: var(--olive-deep); line-height: 1.1; }
+  .date-small { margin-top: 12px; font-family: var(--display); font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--bronze); }
+  .countdown { display: flex; justify-content: center; gap: 12px; margin-top: 30px; }
+  .countdown .cell { background: transparent; width: 68px; padding: 12px 0 8px; border-bottom: 2px solid var(--gold); }
+  .countdown .num { display: block; font-family: var(--display); font-size: 30px; color: var(--olive-deep); }
+  .countdown .lbl { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--bronze); margin-top: 4px; font-family: var(--display); }
 
   /* Приглашение */
-  .invite-text { margin-top: 30px; font-size: 17.5px; color: var(--brown); }
-  .invite-text .names { font-family: var(--script); font-size: 34px; color: var(--terracotta); display: block; margin: 14px 0 6px; }
-  .invite-detail { margin: 26px auto 0; max-width: 300px; background: #fff; border: 2px dashed var(--gold); border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; gap: 12px; text-align: left; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
-  .invite-detail .env-ico { font-size: 30px; }
+  .invite-text { margin-top: 26px; font-size: 18px; color: var(--brown); }
+  .invite-text .names { font-family: var(--script); font-size: 40px; color: var(--bronze); display: block; margin: 16px 0 8px; }
+  .invite-detail { margin: 30px auto 0; max-width: 300px; background: var(--ivory); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; text-align: left; box-shadow: 0 10px 26px rgba(0,0,0,.06); }
+  .invite-detail .env-ico { font-size: 26px; color: var(--gold); }
 
-  /* Программа */
-  .program { margin-top: 34px; display: grid; gap: 14px; }
-  .program-item { display: flex; align-items: flex-start; gap: 18px; text-align: left; background: #fff; border-radius: 16px; padding: 20px 22px; box-shadow: 0 8px 22px rgba(0,0,0,.1); border-left: 5px solid var(--terracotta); }
-  .program-time { font-family: var(--script); font-size: 28px; color: var(--olive-deep); min-width: 74px; }
-  .program-text strong { display: block; font-size: 16px; color: var(--brown); }
-  .program-text span { font-size: 14px; color: #8B7A66; }
+  /* Программа — тонкие линии, без ярких блоков */
+  .program { margin-top: 34px; display: grid; gap: 0; }
+  .program-item { display: flex; align-items: flex-start; gap: 20px; text-align: left; padding: 22px 18px; border-bottom: 1px solid var(--line); }
+  .program-item:last-child { border-bottom: 0; }
+  .program-time { font-family: var(--display); font-size: 24px; letter-spacing: 1px; color: var(--bronze); min-width: 74px; }
+  .program-text strong { display: block; font-size: 17.5px; color: var(--olive-deep); letter-spacing: .3px; }
+  .program-text span { font-size: 15px; color: #8B7A66; }
 
   /* Место */
-  .venue-card { margin-top: 34px; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,.18); text-align: left; border: 1px solid #EFE3CC; }
-  .venue-card img { width: 100%; height: 240px; object-fit: cover; }
-  .venue-body { padding: 24px 26px; }
-  .venue-name { font-family: var(--script); font-size: 34px; color: var(--olive-deep); }
-  .venue-addr { margin-top: 10px; font-size: 15px; color: var(--brown); line-height: 1.65; }
-  .btn-map { display: inline-block; margin-top: 18px; background: var(--terracotta); color: #fff; text-decoration: none; padding: 13px 24px; border-radius: 40px; font-size: 15px; font-weight: bold; letter-spacing: .5px; transition: background .25s, transform .15s; box-shadow: 0 8px 20px rgba(216,96,60,.4); }
-  .btn-map:hover { background: #B84426; transform: translateY(-2px); }
+  .venue-card { margin-top: 34px; background: var(--ivory); border-radius: 4px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.14); text-align: left; border: 1px solid var(--line); }
+  .venue-card img { width: 100%; height: 240px; object-fit: cover; filter: saturate(.98); }
+  .venue-body { padding: 26px 28px; }
+  .venue-name { font-family: var(--display); font-size: 32px; letter-spacing: 1px; color: var(--olive-deep); }
+  .venue-addr { margin-top: 10px; font-size: 16px; color: var(--brown); line-height: 1.7; }
+  .btn-map { display: inline-block; margin-top: 18px; background: transparent; color: var(--olive-deep); text-decoration: none; padding: 12px 26px; border-radius: 0; border: 1px solid var(--bronze); font-family: var(--display); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; transition: background .25s, color .25s, transform .15s; }
+  .btn-map:hover { background: var(--olive-deep); color: var(--ivory); transform: translateY(-1px); }
 
   /* Дресс-код */
-  .palette { display: flex; justify-content: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
-  .palette .swatch { width: 60px; height: 60px; border-radius: 50%; box-shadow: inset 0 2px 8px rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.14); border: 3px solid #fff; }
-  .palette-img { margin-top: 28px; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .palette { display: flex; justify-content: center; gap: 16px; margin-top: 34px; flex-wrap: wrap; }
+  .palette .swatch { width: 54px; height: 54px; border-radius: 50%; box-shadow: inset 0 2px 8px rgba(0,0,0,.22), 0 8px 16px rgba(0,0,0,.12); border: 2px solid var(--ivory); position: relative; }
+  .palette-img { margin-top: 30px; border: 1px solid var(--line); padding: 6px; background: var(--ivory); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
 
   /* Подарки */
-  .gift-box { margin-top: 28px; background: #fff; border-radius: 16px; padding: 28px 24px; box-shadow: 0 10px 26px rgba(0,0,0,.12); font-size: 16px; color: var(--brown); border-top: 5px solid var(--gold); }
+  .gift-box { margin-top: 28px; background: var(--ivory); border: 1px solid var(--line); border-radius: 4px; padding: 30px 26px; box-shadow: 0 10px 28px rgba(0,0,0,.08); font-size: 17px; color: var(--brown); position: relative; }
+  .gift-box::before { content: '❦'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--cream); padding: 0 10px; color: var(--gold); font-size: 22px; }
 
   /* Анкета */
-  form { margin-top: 28px; text-align: left; background: #fff; border-radius: 18px; padding: 26px 24px; box-shadow: 0 12px 30px rgba(0,0,0,.14); border: 2px solid var(--cream); }
-  .field { margin-bottom: 18px; }
-  label.field-label { display: block; font-size: 13px; letter-spacing: .5px; color: var(--olive-deep); margin-bottom: 8px; font-weight: bold; }
-  input[type="text"], textarea { width: 100%; border: 2px solid #EDE2CC; border-radius: 10px; padding: 13px 14px; font-family: var(--serif); font-size: 15px; background: var(--cream); color: var(--ink); outline: none; transition: border-color .2s; }
-  input:focus, textarea:focus { border-color: var(--olive); }
-  textarea { resize: vertical; min-height: 70px; }
-  .checks { display: grid; gap: 10px; }
-  .check { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--brown); }
-  .check input { width: 18px; height: 18px; accent-color: var(--olive-deep); }
-  .radio-row { display: grid; gap: 10px; }
-  .radio-row label { display: flex; align-items: center; gap: 10px; font-weight: normal; color: var(--brown); font-size: 15px; }
-  .radio-row input { width: 18px; height: 18px; accent-color: var(--olive-deep); }
-  .btn-submit { width: 100%; background: var(--olive-deep); color: #fff; border: 0; border-radius: 40px; padding: 16px; font-family: var(--serif); font-size: 16px; letter-spacing: 1px; cursor: pointer; transition: background .25s, transform .15s; box-shadow: 0 8px 22px rgba(78,91,56,.35); }
-  .btn-submit:hover { background: var(--olive); transform: translateY(-2px); }
-  .form-note { margin-top: 14px; font-size: 12px; color: #A08B6E; text-align: center; }
-  .form-success { display: none; margin-top: 20px; background: #4E8B57; color: #fff; border-radius: 14px; padding: 22px; font-size: 15.5px; text-align: center; }
-  .form-success.show { display: block; }
-  .success-title { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
-  .success-text { background: rgba(255,255,255,.18); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; text-align: left; font-size: 14px; white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow-y: auto; }
-  .btn-rsvp { display: inline-block; margin-top: 14px; padding: 14px 26px; border-radius: 40px; border: 0; background: var(--olive-deep); color: #fff; font-family: var(--serif); font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box; transition: background .25s, transform .15s; }
-  .btn-rsvp:hover { background: var(--terra); transform: translateY(-1px); }
-  .btn-copied { background: #cfe8d5 !important; color: #2f6b3a !important; }
+  .rsvp-box { margin-top: 28px; background: var(--ivory); border: 1px solid var(--line); border-radius: 4px; padding: 32px 26px; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+  .rsvp-box p { font-size: 17px; color: var(--brown); }
+  .btn-rsvp { display: inline-block; margin-top: 22px; padding: 16px 34px; border-radius: 0; border: 1px solid var(--olive-deep); background: var(--olive-deep); color: var(--ivory); font-family: var(--display); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box; transition: background .25s, color .25s, transform .15s; }
+  .btn-rsvp:hover { background: transparent; color: var(--olive-deep); transform: translateY(-1px); }
 
   /* Подвал */
-  .footer { padding: 48px 28px 64px; text-align: center; background: rgba(78,91,56,.92); color: var(--cream); }
+  .footer { padding: 54px 30px 70px; text-align: center; background: var(--olive-deep); color: var(--cream); position: relative; }
+  .footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
   .footer .script-title { color: var(--cream); }
-  .footer p { margin-top: 12px; color: #D8CDB8; font-size: 15px; }
-  .footer small { display: block; margin-top: 14px; color: #B8AB8F; font-size: 13px; }
+  .footer p { margin-top: 12px; color: #D9CFBB; font-size: 16px; font-style: italic; }
+  .footer small { display: block; margin-top: 16px; color: #B8AB8F; font-size: 13px; letter-spacing: 1px; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .love-bg span, .scroll-hint .dash, .env-note { animation: none; }
-    .btn-map, .btn-submit, .polaroid, .envelope { transition: none; transform: none; }
+    .btn-map, .btn-rsvp, .polaroid, .envelope { transition: none; transform: none; }
   }
 </style>
 </head>
@@ -176,10 +177,10 @@
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть конверт">
       <div class="env-back"></div>
       <div class="env-flap"></div>
-      <div class="env-address">Данил &amp; Елизавета<br>ждут вас</div>
+      <div class="env-address"><span class="addr-name">Данил &amp; Елизавета</span>ждут вас</div>
       <div class="stamp">✉</div>
       <div class="env-front"></div>
-      <div class="env-seal">❤</div>
+      <div class="env-seal"><span class="seal-letter">Д</span></div>
     </div>
 
     <div class="env-note">Нажмите на конверт, чтобы открыть приглашение</div>
@@ -192,16 +193,8 @@
     <!-- Фон love you -->
     <div class="love-bg" id="loveBg" aria-hidden="true"></div>
 
-    <!-- Ниточка + скрепки (позиции ставит JS по секциям) -->
-    <div class="thread" aria-hidden="true"></div>
-    <div class="clip" data-target="photos" aria-hidden="true"><div class="bar"></div></div>
-    <div class="clip gold" data-target="date" aria-hidden="true"><div class="bar"></div></div>
-    <div class="clip" data-target="invite" aria-hidden="true"><div class="bar"></div></div>
-    <div class="clip gold" data-target="program" aria-hidden="true"><div class="bar"></div></div>
-    <div class="clip" data-target="venue" aria-hidden="true"><div class="bar"></div></div>
-    <div class="clip gold" data-target="dresscode" aria-hidden="true"><div class="bar"></div></div>
-    <div class="clip" data-target="gifts" aria-hidden="true"><div class="bar"></div></div>
-    <div class="clip gold" data-target="rsvp" aria-hidden="true"><div class="bar"></div></div>
+    <!-- Тонкая золотая рамка-виньетка -->
+    <div class="vignette" aria-hidden="true"></div>
 
     <div class="content">
 
@@ -283,7 +276,7 @@
       <section class="section" id="dresscode">
         <div class="kicker">Дресс-код</div>
         <h2 class="script-title">Во что одеваться</h2>
-        <p class="lead">Нам будет очень приятно, если вы поддержите нашу цветовую гамму — оливковые и коричневые оттенки. Это пожелания, а не строгое правило!</p>
+        <p class="lead">Нам будет очень приятно, если вы поддержите нашу цветовую гамму — оливковые и коричневые оттенки.</p>
         <div class="palette">
           <div class="swatch" style="background:#6B8E5A" title="Оливковый"></div>
           <div class="swatch" style="background:#8A9A5B" title="Шалфей"></div>
@@ -297,8 +290,14 @@
       <!-- Подарки -->
       <section class="section" id="gifts">
         <div class="kicker">Подарки</div>
-        <h2 class="script-title">Вместо цветов</h2>
-        <div class="gift-box">Мы будем очень рады вашему приятному вкладу в наше свадебное путешествие. Ваше внимание и тепло для нас — лучший подарок!</div>
+        <div class="gift-box">Вместо подарков и цветов мы будем очень рады вашему приятному вкладу в наше свадебное путешествие. Ваше внимание и тепло для нас — лучший подарок!</div>
+      </section>
+
+      <!-- Без детей и 18+ -->
+      <section class="section" id="adults">
+        <div class="kicker">Важная просьба</div>
+        <h2 class="script-title">Вечер для взрослых</h2>
+        <p class="lead">Наше торжество пройдёт в формате «только взрослые» — без детской программы и детского меню, мероприятие 18+. Мы будем очень признательны, если вы сможете оставить детей с близкими и родными. Спасибо, что с пониманием относитесь к нашей просьбе!</p>
       </section>
 
       <!-- Анкета -->
@@ -325,21 +324,6 @@
 
 <script>
   (function () {
-    // Скрепки на ниточке — прикреплены к своим секциям
-    var clips = document.querySelectorAll('.clip');
-    function placeClips() {
-      var isHome = document.getElementById('home').classList.contains('show');
-      if (!isHome) return;
-      clips.forEach(function (c) {
-        var sec = document.getElementById(c.getAttribute('data-target'));
-        if (!sec) return;
-        var top = sec.getBoundingClientRect().top + window.scrollY + 30;
-        c.style.top = top + 'px';
-      });
-    }
-    window.addEventListener('scroll', placeClips, { passive: true });
-    window.addEventListener('resize', placeClips);
-
     // Фон «love you»
     var loveBg = document.getElementById('loveBg');
     var words = [];
@@ -363,7 +347,6 @@
         if (envScreen) envScreen.style.display = 'none';
         if (home) home.classList.add('show');
         window.scrollTo(0, 0);
-        placeClips();
       }, 700);
     }
     function bindOpen(el) {
