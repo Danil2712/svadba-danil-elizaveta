@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -149,11 +149,8 @@
   .form-success.show { display: block; }
   .success-title { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
   .success-text { background: rgba(255,255,255,.18); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; text-align: left; font-size: 14px; white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow-y: auto; }
-  .btn-copy, .btn-vk { display: block; width: 100%; margin-top: 10px; padding: 13px; border-radius: 40px; border: 0; font-family: var(--serif); font-size: 15px; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box; transition: background .25s, transform .15s; }
-  .btn-copy { background: #fff; color: var(--olive-deep); font-weight: bold; }
-  .btn-copy:hover { background: #eef5e8; transform: translateY(-1px); }
-  .btn-vk { background: #4C75A3; color: #fff; font-weight: bold; }
-  .btn-vk:hover { background: #3b6190; transform: translateY(-1px); }
+  .btn-rsvp { display: inline-block; margin-top: 14px; padding: 14px 26px; border-radius: 40px; border: 0; background: var(--olive-deep); color: #fff; font-family: var(--serif); font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; text-align: center; box-sizing: border-box; transition: background .25s, transform .15s; }
+  .btn-rsvp:hover { background: var(--terra); transform: translateY(-1px); }
   .btn-copied { background: #cfe8d5 !important; color: #2f6b3a !important; }
 
   /* Подвал */
@@ -309,35 +306,10 @@
         <div class="kicker">Анкета гостя</div>
         <h2 class="script-title">Мы ждём ответ</h2>
         <p class="lead">Пожалуйста, подтвердите своё присутствие. Это поможет нам всё подготовить.</p>
-        <form id="rsvp-form" novalidate>
-          <div class="field"><label class="field-label" for="name">Ваше имя</label><input type="text" id="name" name="name" placeholder="Как вас зовут?" required></div>
-          <div class="field">
-            <label class="field-label">Вы придёте на свадьбу?</label>
-            <div class="radio-row">
-              <label><input type="radio" name="attend" value="С радостью приду!" required> С радостью приду!</label>
-              <label><input type="radio" name="attend" value="К сожалению, не смогу"> К сожалению, не смогу</label>
-            </div>
-          </div>
-          <div class="field">
-            <label class="field-label">Какие напитки предпочитаете?</label>
-            <div class="checks">
-              <label class="check"><input type="checkbox" name="drink" value="Шампанское"> Шампанское</label>
-              <label class="check"><input type="checkbox" name="drink" value="Вино"> Вино</label>
-              <label class="check"><input type="checkbox" name="drink" value="Коньяк"> Коньяк</label>
-              <label class="check"><input type="checkbox" name="drink" value="Безалкогольные напитки"> Безалкогольные напитки</label>
-            </div>
-          </div>
-          <div class="field"><label class="field-label" for="wishes">Ваши пожелания</label><textarea id="wishes" name="wishes" placeholder="Напишите, если хотите что-то добавить"></textarea></div>
-          <button class="btn-submit" type="submit">Отправить ответ по почте</button>
-          <div class="form-note">Нажмите кнопку — откроется ваша почта с готовым письмом, останется нажать «Отправить».</div>
-          <div class="form-success" id="form-success">
-            <div class="success-title">Спасибо! Ваш ответ готов ❤</div>
-            <div class="success-text" id="success-text"></div>
-            <button type="button" class="btn-copy" id="btn-copy">📋 Скопировать текст</button>
-            <a class="btn-vk" id="btn-vk" href="mailto:chernyshyov.danil@yandex.ru" target="_blank" rel="noopener">✉ Открыть почту с ответом</a>
-            <div class="form-note" style="margin-top:10px">Если почта не открылась — скопируйте текст кнопкой выше и отправьте на chernyshyov.danil@yandex.ru</div>
-          </div>
-        </form>
+        <div class="rsvp-box">
+          <p>Заполните короткую анкету по кнопке ниже — ответ придёт нам автоматически.</p>
+          <a class="btn-rsvp" href="https://forms.yandex.ru/u/893691218/6b1ff105ba5f024a649c091b/" target="_blank" rel="noopener">Ответить на приглашение</a>
+        </div>
       </section>
 
       <!-- Подвал -->
@@ -415,64 +387,6 @@
     }
     tick();
     setInterval(tick, 1000);
-
-    // Форма ответа — отправка письмом на почту организатора
-    var MAIL_TO = 'chernyshyov.danil@yandex.ru';
-    var form = document.getElementById('rsvp-form');
-    function buildMessage() {
-      var name = document.getElementById('name').value.trim();
-      var attend = form.querySelector('input[name="attend"]:checked');
-      var drinks = Array.prototype.slice.call(form.querySelectorAll('input[name="drink"]:checked')).map(function (d) { return d.value; });
-      var wishes = document.getElementById('wishes').value.trim();
-      var lines = ['Здравствуйте! Это ответ на приглашение на свадьбу.'];
-      lines.push('Меня зовут: ' + (name || '—'));
-      lines.push('Я ' + (attend ? attend.value.toLowerCase() : '—'));
-      if (drinks.length) lines.push('Напитки: ' + drinks.join(', '));
-      if (wishes) lines.push('Пожелания: ' + wishes);
-      lines.push('С уважением, ' + (name || 'гость'));
-      return lines.join('\n');
-    }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('name').value.trim();
-      if (!name) { document.getElementById('name').focus(); return; }
-      var attend = form.querySelector('input[name="attend"]:checked');
-      if (!attend) { alert('Пожалуйста, выберите, придёте ли вы на свадьбу.'); return; }
-      var text = buildMessage();
-      document.getElementById('success-text').textContent = text;
-      var copyBtn = document.getElementById('btn-copy');
-      copyBtn.classList.remove('btn-copied');
-      copyBtn.textContent = '📋 Скопировать текст';
-      var vkBtn = document.getElementById('btn-vk');
-      var subject = 'Ответ на приглашение на свадьбу — ' + name;
-      var mailto = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-      vkBtn.href = mailto;
-      form.style.display = 'none';
-      document.getElementById('form-success').classList.add('show');
-
-      function copy() {
-        function done() {
-          copyBtn.textContent = '✓ Скопировано!';
-          copyBtn.classList.add('btn-copied');
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(); });
-        } else {
-          fallbackCopy();
-        }
-        function fallbackCopy() {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); done(); } catch (err) {}
-          document.body.removeChild(ta);
-        }
-      }
-      copyBtn.addEventListener('click', copy);
-    });
   })();
 </script>
 </body>
