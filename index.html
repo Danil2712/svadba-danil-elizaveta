@@ -151,8 +151,6 @@
   .section.in { opacity: 1; transform: translateY(0); }
   .section::before { content: '❀ ❁ ❀'; display: block; margin: 0 auto 18px; color: rgba(157,122,74,.5); font-size: 17px; letter-spacing: 8px; }
   .section::after { content: '❦'; position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); background: #FBF7EE; padding: 0 12px; color: var(--gold); font-size: 22px; z-index: 2; }
-  .botanical-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .22; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 300'%3E%3Cg fill='none' stroke='%236A7A54' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M40 280 Q 80 210 60 150'/%3E%3Cpath d='M60 150 Q 95 100 150 90'/%3E%3Cpath d='M60 150 Q 30 110 20 70'/%3E%3Cpath d='M390 20 Q 350 80 375 140'/%3E%3Cpath d='M375 140 Q 340 190 290 205'/%3E%3Cpath d='M375 140 Q 405 180 415 225'/%3E%3Cpath d='M80 230 Q 110 250 150 245'/%3E%3Cpath d='M345 60 Q 320 45 285 50'/%3E%3C/g%3E%3Cg fill='%236A7A54'%3E%3Ccircle cx='150' cy='90' r='4'/%3E%3Ccircle cx='290' cy='205' r='4'/%3E%3Ccircle cx='150' cy='245' r='3.5'/%3E%3Ccircle cx='285' cy='50' r='3.5'/%3E%3Ccircle cx='20' cy='70' r='3'/%3E%3Ccircle cx='415' cy='225' r='3'/%3E%3C/g%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left bottom, right top; }
-  .section > * { position: relative; z-index: 1; }
   .script-title { font-family: var(--script); font-size: 46px; color: var(--olive-deep); font-weight: 400; line-height: 1.2; }
   .lead { margin-top: 18px; color: #3E3426; font-size: 18px; }
 
@@ -204,15 +202,6 @@
   .tl-time { font-family: var(--display); font-size: 21px; letter-spacing: 1px; color: var(--bronze); min-width: 64px; }
   .tl-text strong { display: block; font-size: 18px; color: var(--olive-deep); letter-spacing: .3px; }
   .tl-text span { font-size: 16px; color: #6B5B48; }
-
-  /* Программа — тёмно-оливковая карточка «План дня» как в шаблоне */
-  .plan-card { margin-top: 34px; background: linear-gradient(175deg, #4A5A3C, #3A4830); border-radius: 20px; padding: 30px 24px; color: #F6EED5; box-shadow: 0 18px 44px rgba(30,40,24,.4); }
-  .plan-card .plan-title { font-family: var(--script); font-size: 38px; color: #F6EED5; text-align: center; margin-bottom: 8px; }
-  .plan-item { display: flex; align-items: flex-start; gap: 16px; text-align: left; padding: 18px 2px; border-top: 1px solid rgba(246,238,213,.22); }
-  .plan-item:first-child { border-top: 0; }
-  .plan-item .ptime { font-family: var(--display); font-size: 22px; letter-spacing: 1px; color: #E4CE9F; min-width: 62px; }
-  .plan-item .ptxt strong { display: block; font-size: 18px; color: #FBF6E8; }
-  .plan-item .ptxt span { font-size: 15px; color: rgba(246,238,213,.8); }
 
   /* Место — фото затемнён, текст поверх */
   .venue-panel { margin-top: 34px; position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.2); border: 1px solid var(--line); }
@@ -365,15 +354,12 @@
 
       <div class="lace-divider"><span class="orn">❧</span><span class="orn">❦</span><span class="orn">❧</span></div>
 
-      <!-- Наша история → фото-карточки -->
+<!-- Наша история → фото-карточки -->
       <section class="section" id="photos">
-        <div class="botanical-bg"></div>
         <div class="lace-corner tl"></div>
         <div class="lace-corner br"></div>
         <span class="section-flower" style="top:18px;right:22px;">❁</span>
         <span class="section-flower" style="bottom:20px;left:18px;animation-delay:-3s;">✿</span>
-        <div class="kicker">Наша история</div>
-        <h2 class="script-title">Маленькие, выросшие, и нашедшие друг друга</h2>
         <span class="orchid tl">🌸</span>
         <span class="orchid br">🌺</span>
         <div class="lead lead-deco">Как полароиды из нашей жизни.</div>
@@ -386,7 +372,6 @@
 
       <!-- Дата-календарь -->
       <section class="section" id="date">
-        <div class="botanical-bg"></div>
         <div class="kicker">В этот день</div>
         <h2 class="script-title" style="font-size:38px">Дорогие гости</h2>
         <div class="date-card">
@@ -410,7 +395,6 @@
 
       <!-- Приглашение с буквицей -->
       <section class="section" id="invite">
-        <div class="botanical-bg"></div>
         <div class="kicker">Приглашение</div>
         <h2 class="script-title" style="font-size:38px">Дорогие родные и близкие!</h2>
         <div class="invite-body">
@@ -426,20 +410,17 @@
 
       <!-- Программа — тайминг -->
       <section class="section" id="program">
-        <div class="botanical-bg"></div>
         <div class="kicker">Тайминг</div>
         <h2 class="script-title">Как пройдёт вечер</h2>
-        <div class="plan-card">
-          <div class="plan-title">План дня</div>
-          <div class="plan-item"><div class="ptime">15:30</div><div class="ptxt"><strong>Сбор гостей</strong><span>Встречаем вас у ресторана «Леон'с»</span></div></div>
-          <div class="plan-item"><div class="ptime">16:00</div><div class="ptxt"><strong>Торжественная церемония</strong><span>Начало нашего праздника</span></div></div>
-          <div class="plan-item"><div class="ptime">17:00</div><div class="ptxt"><strong>Банкет</strong><span>Вкусная еда, зажигательные танцы и тёплые разговоры</span></div></div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-time">15:30</div><div class="tl-text"><strong>Сбор гостей</strong><span>Встречаем вас у ресторана «Леон'с»</span></div></div>
+          <div class="tl-item"><div class="tl-time">16:00</div><div class="tl-text"><strong>Торжественная церемония</strong><span>Начало нашего праздника</span></div></div>
+          <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-text"><strong>Банкет</strong><span>Вкусная еда, зажигательные танцы и тёплые разговоры</span></div></div>
         </div>
       </section>
 
       <!-- Локация -->
       <section class="section" id="venue">
-        <div class="botanical-bg"></div>
         <div class="lace-corner tl"></div>
         <div class="lace-corner br"></div>
         <span class="section-flower" style="top:14px;left:20px;">❀</span>
@@ -457,7 +438,6 @@
 
       <!-- Дресс-код — единая цельная полоса тканей -->
       <section class="section" id="dresscode">
-        <div class="botanical-bg"></div>
         <div class="lace-corner tr"></div>
         <div class="lace-corner bl"></div>
         <span class="section-flower" style="top:20px;right:24px;animation-delay:-2s;">✾</span>
@@ -474,7 +454,6 @@
 
       <!-- Подарки -->
       <section class="section" id="gifts">
-        <div class="botanical-bg"></div>
         <div class="kicker">Подарки</div>
         <h2 class="script-title" style="font-size:38px">Нам важнее всего — вы рядом</h2>
         <div class="gift-box">
@@ -484,7 +463,6 @@
 
       <!-- Подсказки: цветы, маленькие гости, поздравления -->
       <section class="section" id="hints">
-        <div class="botanical-bg"></div>
         <div class="kicker">Подсказки</div>
         <h2 class="script-title">Мы догадываемся, что у вас могут появиться вопросы</h2>
         <p class="lead">Поэтому мы постарались ответить на некоторые из них.</p>
@@ -506,7 +484,6 @@
 
       <!-- Анкета -->
       <section class="section" id="rsvp">
-        <div class="botanical-bg"></div>
         <div class="kicker">Анкета записи</div>
         <h2 class="script-title">Мы ждём ответ</h2>
         <div class="rsvp-panel">
